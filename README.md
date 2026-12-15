@@ -1,24 +1,19 @@
 # ⚡ Differential Filter in VHDL — Logic Networks Final Project (A.Y. 2024–2025)
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-gabrielemartorano04.github.io-d95d16?style=flat-square)](https://gabrielemartorano04.github.io/)
-[![HDL](https://img.shields.io/badge/HDL-VHDL_%28Xilinx_Vivado%29-111318?style=flat-square)](#)
-[![Target](https://img.shields.io/badge/FPGA-Artix--7_%7C_30%2F30-262a34?style=flat-square)](#)
-[![A.Y.](https://img.shields.io/badge/A.Y.-2024--2025-3f4654?style=flat-square)](#)
-
-> **Course:** Logic Networks Final Project (*Reti Logiche*) — Politecnico di Milano · **Authors:** [Gabriele Martorano](https://github.com/gabrielemartorano04) & [Luca Lorusso](https://github.com/Luc4Lo) · **Deliverables:** [project_RL.vhd](./project_RL.vhd) · [report.pdf](./report.pdf)
-
 Hardware design project developed for the **Logic Networks Final Project** (*Prova Finale - Progetto di Reti Logiche*) course at **Politecnico di Milano**.
 
 * **University:** Politecnico di Milano — Department of Electronics, Information and Bioengineering (DEIB)
+* **Course:** Logic Networks Final Project (*Prova Finale - Progetto di Reti Logiche*)
 * **Professors:** Prof. Fabio Salice
 * **Authors:** [Gabriele Martorano](https://github.com/gabrielemartorano04) & [Luca Lorusso](https://github.com/Luc4Lo)
 * **Final Grade:** 30 / 30
 * **Hardware Description Language:** VHDL
 * **Synthesis & Simulation Toolchain:** Xilinx Vivado Webpack (Target FPGA: Xilinx Artix-7 `xc7a200tfbg484-1`, Target Clock Period: $\ge 20\text{ ns}$)
+* **Deliverables:** [project_RL.vhd](./project_RL.vhd) · [report.pdf](./report.pdf)
 
 ---
 
-## 📋 Problem Description
+## 🎯 Project Overview
 
 The objective of the project is to design and synthesize a synchronous hardware component in VHDL (`project_RL`) that interfaces with a 64 KB Single-Port Block RAM to process a sequence of $K$ signed 8-bit samples ($W$) through a configurable **differential filter** (of **Order 3** or **Order 5**) over a 7-element sliding window, writing the resulting $K$ filtered 8-bit bytes ($R$) back into memory.
 
@@ -35,6 +30,26 @@ All configuration parameters, input samples, and output results are stored seque
 | `ADD + 10 .. ADD + 16` | `C0 .. C6` | 7 bytes | Signed 8-bit coefficients for the **Order 5** filter (e.g., `[1, -9, 45, 0, -45, 9, -1]`) |
 | `ADD + 17 .. ADD + 16 + K` | `W` | $K$ bytes | Input sequence of $K$ signed 8-bit words in two's complement (`[-128, +127]`) |
 | `ADD + 17 + K .. ADD + 16 + 2K` | `R` | $K$ bytes | Output sequence of $K$ filtered signed 8-bit words (`[-128, +127]`) |
+
+---
+
+## 🛠️ Hardware & Software Stack
+
+* **HDL:** VHDL (`project_RL` synchronous RTL design)
+* **Synthesis & Simulation:** Xilinx Vivado Webpack (Behavioral, Post-Synthesis Functional & Timing Simulation)
+* **Target FPGA:** Xilinx Artix-7 `xc7a200tfbg484-1` (`>= 20 ns` clock period constraint)
+* **Memory Interface:** 64 KB Single-Port Block RAM (`rams_sp_wf`)
+
+---
+
+## 📂 Repository Structure
+
+```text
+.
+├── project_RL.vhd       # VHDL source code of the hardware component
+├── report.pdf           # Full project documentation and synthesis report (Italian)
+└── README.md            # Project overview
+```
 
 ---
 
@@ -144,17 +159,6 @@ The component was validated in both **Pre-Synthesis (Behavioral)** and **Post-Sy
 
 ---
 
-## 📁 Repository Structure
-
-```text
-.
-├── project_RL.vhd       # VHDL source code of the hardware component
-├── report.pdf           # Full project documentation and synthesis report (Italian)
-└── README.md            # Project overview
-```
-
----
-
 ## 🚀 How to Synthesize and Simulate in Xilinx Vivado
 
 1. Open **Xilinx Vivado** and create a new RTL Project targeting an Artix-7 FPGA (e.g., `xc7a200tfbg484-1`).
@@ -166,11 +170,3 @@ The component was validated in both **Pre-Synthesis (Behavioral)** and **Post-Sy
    * Define a clock constraint of `20 ns` (`create_clock -period 20.000 -name clk [get_ports i_clk]`).
    * Click **Synthesis → Run Synthesis**.
    * Once synthesis completes, click **Simulation → Run Simulation → Run Post-Synthesis Functional Simulation** (or **Timing Simulation**).
-
----
-
-<p align="center">
-  Featured in <a href="https://gabrielemartorano04.github.io/"><strong>Gabriele Martorano's Engineering Portfolio</strong></a> ·
-  <a href="https://www.linkedin.com/in/gabrielemartorano/">LinkedIn</a> ·
-  <a href="https://github.com/gabrielemartorano04">GitHub</a>
-</p>
