@@ -1,4 +1,25 @@
 # ⚡ Differential Filter in VHDL — Logic Networks Final Project (A.Y. 2024–2025)
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-gabrielemartorano04.github.io-d95d16?style=flat-square)](https://gabrielemartorano04.github.io/)
+[![HDL](https://img.shields.io/badge/HDL-VHDL_%28Xilinx_Vivado%29-111318?style=flat-square)](#)
+[![Target](https://img.shields.io/badge/FPGA-Artix--7_%7C_30%2F30-262a34?style=flat-square)](#)
+[![A.Y.](https://img.shields.io/badge/A.Y.-2024--2025-3f4654?style=flat-square)](#)
+
+> **Course:** Logic Networks Final Project (*Reti Logiche*) — Politecnico di Milano · **Authors:** [Gabriele Martorano](https://github.com/gabrielemartorano04) & [Luca Lorusso](https://github.com/Luc4Lo) · **Deliverables:** [project_RL.vhd](./project_RL.vhd) · [report.pdf](./report.pdf)
+
+Hardware design project developed for the **Logic Networks Final Project** (*Prova Finale - Progetto di Reti Logiche*) course at **Politecnico di Milano**.
+
+* **University:** Politecnico di Milano — Department of Electronics, Information and Bioengineering (DEIB)
+* **Professors:** Prof. Fabio Salice
+* **Authors:** [Gabriele Martorano](https://github.com/gabrielemartorano04) & [Luca Lorusso](https://github.com/Luc4Lo)
+* **Final Grade:** 30 / 30
+* **Hardware Description Language:** VHDL
+* **Synthesis & Simulation Toolchain:** Xilinx Vivado Webpack (Target FPGA: Xilinx Artix-7 `xc7a200tfbg484-1`, Target Clock Period: $\ge 20\text{ ns}$)
+
+---
+
+## 📋 Problem Description
+
 The objective of the project is to design and synthesize a synchronous hardware component in VHDL (`project_RL`) that interfaces with a 64 KB Single-Port Block RAM to process a sequence of $K$ signed 8-bit samples ($W$) through a configurable **differential filter** (of **Order 3** or **Order 5**) over a 7-element sliding window, writing the resulting $K$ filtered 8-bit bytes ($R$) back into memory.
 
 ### Memory Layout
